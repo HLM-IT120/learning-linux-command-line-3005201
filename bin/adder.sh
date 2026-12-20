@@ -1,20 +1,15 @@
 #!/bin/bash
 
-# Ask for the first number
-echo "Welcome to the Adder. Enter a number:"
-read FIRST
+# 'source' imports the functions from your library file in bin/
+source "$(dirname "$0")/tools.sh"
 
-# Ask for the second number
-echo "Enter a second number:"
-read SECOND
+echo "Welcome to the adder"
 
-# Perform the addition
-let "SUM = FIRST + SECOND" 2>/dev/null
+# Calling the function and capturing the output into a variable
+NUM1=$(getInteger "Please enter the first number:")
+NUM2=$(getInteger "Enter a second number.")
 
-if [ $? -ne 0 ]; then
-  echo "TROUBLESHOOTING ALERT: A non-integer was detected."
-  echo "Advice: Bash arithmetic cannot handle decimals or text."
-  exit 1
-fi
+SUM=$((NUM1 + NUM2))
 
-echo "The total is: $SUM"
+echo "-----------------------------------"
+echo "$NUM1 + $NUM2 = $SUM"
