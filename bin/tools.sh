@@ -36,3 +36,7 @@ getNumber() {
     fi
   done
 }
+
+# Library Version & Identity
+TOOLS_LOADED=true
+TOOLS_VERSION="1.0.2"

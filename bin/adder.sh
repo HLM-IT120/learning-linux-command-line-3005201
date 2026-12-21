@@ -1,8 +1,16 @@
 #!/bin/bash
 
-# 'source' imports the functions from your library file in bin/
-source "$(dirname "$0")/tools.sh"
+# Attempt to source the library
+source "$(dirname "$0")/tools.sh" 2>/dev/null
 
+# Troubleshooting: Check if the 'handshake' variable exists
+if [ "$TOOLS_LOADED" != "true" ]; then
+  echo "CRITICAL ERROR: Navigation Library (tools.sh) not found!"
+  echo "Ensure tools.sh is in the same directory as this script."
+  exit 1
+fi
+
+echo "Systems Check: Library v$TOOLS_VERSION Loaded."
 echo "Welcome to the adder"
 
 # Calling the function and capturing the output into a variable
